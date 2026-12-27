@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=720, height=1280, initial-scale=1.0" />
+  <title>রাতচরা ও হারানো তারা — 3D Story</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'/>" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 720px;
+      height: 1280px;
+      overflow: hidden;
+      background: #06091a;
+      font-family: 'Noto Sans Bengali', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #canvas-container {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+    }
+    canvas#webgl {
+      display: block;
+      width: 720px;
+      height: 1280px;
+    }
+
+    /* Subtle cinematic vignette */
+    #vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse 80% 72% at 50% 48%,
+        rgba(0, 0, 0, 0) 52%,
+        rgba(4, 6, 18, 0.34) 82%,
+        rgba(2, 4, 14, 0.62) 100%
+      );
+      z-index: 5;
+    }
+
+    /* Soft flash overlay for meteor/lightning/supernova/revival */
+    #flash-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: #fff7df;
+      opacity: 0;
+      z-index: 6;
+      mix-blend-mode: screen;
+    }
+
+    /* Subtle fade to black at very start/end */
+    #fade-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: #050714;
+      opacity: 0;
+      z-index: 20;
+    }
+
+    /* Top tiny episode badge (only shown softly during main story) */
+    #top-badge {
+      position: absolute;
+      top: 44px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: rgba(12, 18, 42, 0.42);
+      border: 1px solid rgba(255, 224, 148, 0.25);
+      backdrop-filter: blur(8px);
+      color: rgba(255, 239, 198, 0.88);
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      z-index: 12;
+      opacity: 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Opening & ending cinematic title card */
+    #title-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 230px;
+      text-align: center;
+      pointer-events: none;
+      z-index: 14;
+      opacity: 0;
+    }
+    #title-card.ending {
+      justify-content: center;
+      padding-top: 0;
+      padding-bottom: 110px;
+    }
+    #title-kicker {
+      font-size: 24px;
+      color: #ffd982;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+    }
+    #title-main {
+      font-family: 'Noto Serif Bengali', 'Noto Sans Bengali', serif;
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: #fff6df;
+      padding: 0 44px;
+      text-shadow:
+        0 4px 26px rgba(255, 196, 86, 0.55),
+        0 2px 10px rgba(4, 8, 28, 0.9);
+    }
+    #title-card.ending #title-main {
+      font-size: 46px;
+      line-height: 1.4;
+      padding: 0 56px;
+    }
+    #title-divider {
+      width: 140px;
+      height: 3px;
+      margin: 22px auto 18px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, transparent, #ffd36e, #fff2c2, #ffd36e, transparent);
+      box-shadow: 0 0 14px rgba(255, 211, 110, 0.85);
+    }
+    #title-sub {
+      font-size: 27px;
+      font-weight: 400;
+      color: rgba(235, 242, 255, 0.92);
+      padding: 0 48px;
+      line-height: 1.45;
+      text-shadow: 0 2px 14px rgba(4, 8, 24, 0.9);
+    }
+
+    /* Subtitle container positioned cleanly for 9:16 Reels/Shorts */
+    #subtitle-wrap {
+      position: absolute;
+      left: 36px;
+      right: 36px;
+      bottom: 132px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 15;
+    }
+    #subtitle-box {
+      max-width: 640px;
+      padding: 16px 28px 18px;
+      border-radius: 22px;
+      background: rgba(8, 12, 30, 0.62);
+      border: 1.5px solid rgba(255, 226, 160, 0.28);
+      backdrop-filter: blur(10px);
+      box-shadow:
+        0 10px 34px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    #subtitle-text {
+      font-family: 'Noto Sans Bengali', sans-serif;
+      font-size: 31px;
+      font-weight: 700;
+      line-height: 1.42;
+      color: #fffaf0;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72);
+    }
+
+    /* Tiny delicate progress bar at bottom edge */
+    #progress-track {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      bottom: 72px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      z-index: 12;
+      opacity: 0.7;
+    }
+    #progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #52e5dc, #ffd36e, #ff9ecb);
+      box-shadow: 0 0 10px rgba(255, 211, 110, 0.75);
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container">
+    <canvas id="webgl" width="720" height="1280"></canvas>
+  </div>
+  <div id="vignette"></div>
+  <div id="flash-overlay"></div>
+
+  <div id="top-badge">✦ রাতচরা ও হারানো তারা ✦</div>
+
+  <div id="title-card">
+    <div id="title-kicker">✦ একটি ছোট্ট থ্রিডি গল্প ✦</div>
+    <div id="title-main">রাতচরা ও<br />হারানো তারা</div>
+    <div id="title-divider"></div>
+    <div id="title-sub">আলো ভাগ করলে কখনো কমে না</div>
+  </div>
+
+  <div id="subtitle-wrap">
+    <div id="subtitle-box">
+      <div id="subtitle-text"></div>
+    </div>
+  </div>
+
+  <div id="progress-track">
+    <div id="progress-fill"></div>
+  </div>
+
+  <div id="fade-overlay"></div>
+
+  <script type="module" src="/public/scene.js"></script>
+</body>
+</html>

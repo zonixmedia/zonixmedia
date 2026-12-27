@@ -1,0 +1,7 @@
+node_modules/
+story-3d-video/node_modules/
+story-3d-video/frames/
+story-3d-video/previews/
+story-3d-video/soundtrack.wav
+story-3d-video/*.mp4
+.DS_Store
