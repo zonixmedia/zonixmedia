@@ -2,10 +2,11 @@
 
 একটি ২ মিনিটের **9:16 ভার্টিক্যাল (Shorts / Reels)** স্টাইলাইজড থ্রিডি অ্যানিমেটেড গল্প—তৈরি করা হয়েছে Three.js, হেডলেস Chromium, প্রসিডিউরাল Node.js সাউন্ডট্র্যাক/SFX এবং FFmpeg দিয়ে।
 
-## ডাউনলোড করুন (Releases)
-ফাইনাল MP4 ভিডিও ফাইলগুলো এই রিপোজিটরির **Releases** সেকশনে আপলোড করা আছে:
-- `ratchora_o_harano_tara_9x16.mp4` — HD ভার্সন (`720×1280`, 24fps, ~35 MB)
-- `ratchora_o_harano_tara_9x16_mobile.mp4` — মোবাইল/কমপ্যাক্ট ভার্সন (`540×960`, 24fps, ~6.7 MB)
+## ডাউনলোড করুন (Direct MP4 Download)
+ফাইনাল MP4 ভিডিও ফাইলগুলো এই রিপোজিটরির **`video-files`** ব্রাঞ্চে আপলোড করা আছে:
+- [HD ভার্সন — `ratchora_o_harano_tara_9x16.mp4` (`720×1280`, 24fps, ~34.3 MB)](https://raw.githubusercontent.com/zonixmedia/zonixmedia/video-files/story-3d-video/ratchora_o_harano_tara_9x16.mp4)
+- [মোবাইল / কমপ্যাক্ট ভার্সন — `ratchora_o_harano_tara_9x16_mobile.mp4` (`540×960`, 24fps, ~6.7 MB)](https://raw.githubusercontent.com/zonixmedia/zonixmedia/video-files/story-3d-video/ratchora_o_harano_tara_9x16_mobile.mp4)
+- [ফাইল পেজ দেখুন (`video-files` ব্রাঞ্চ)](https://github.com/zonixmedia/zonixmedia/tree/video-files/story-3d-video)
 
 ## ফোল্ডার কাঠামো
 - `story-3d-video/public/index.html` — ক্যানভাস ও বাংলা সাবটাইটেল/টাইটেল ওভারলে (`Noto Sans Bengali`)
